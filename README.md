@@ -4,7 +4,10 @@
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.110%2B-009688.svg)](https://fastapi.tiangolo.com/)
 [![SQLite FTS5](https://img.shields.io/badge/Search-SQLite_FTS5-003B57.svg)](https://sqlite.org/fts5.html)
 [![Tests](https://img.shields.io/badge/Tests-21%20Passed%20(100%25)-brightgreen.svg)]()
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Render-009688.svg)](https://drone-security-analyst-agent-hsyx.onrender.com/)
 [![FlytBase Assignment](https://img.shields.io/badge/FlytBase-AI%20Engineer%20Assignment-orange.svg)]()
+
+> **Live Deployed Dashboard**: [https://drone-security-analyst-agent-hsyx.onrender.com/](https://drone-security-analyst-agent-hsyx.onrender.com/) | **API Docs**: [https://drone-security-analyst-agent-hsyx.onrender.com/docs](https://drone-security-analyst-agent-hsyx.onrender.com/docs)
 
 A production-grade, multimodal AI surveillance platform designed for docked drones patrolling industrial properties. The system ingests synchronized video frames and telemetry, performs dense structured Vision-Language Model (VLM) extraction, persists indexed frames in SQLite FTS5 for sub-millisecond lexical search, tracks temporal entity states across frames, calculates multi-factor threat severity scores, and exposes an intelligent tool-using Conversational Security Analyst Agent.
 
