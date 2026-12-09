@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: drone-security-analyst-agent
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: PORT
+        value: "7860"
+      - key: APP_ENV
+        value: production
+      - key: VLM_PROVIDER
+        value: mock
+      - key: PIPELINE_AUTO_START
+        value: "false"

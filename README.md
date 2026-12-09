@@ -3,7 +3,7 @@
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.110%2B-009688.svg)](https://fastapi.tiangolo.com/)
 [![SQLite FTS5](https://img.shields.io/badge/Search-SQLite_FTS5-003B57.svg)](https://sqlite.org/fts5.html)
-[![Tests](https://img.shields.io/badge/Tests-19%20Passed%20(100%25)-brightgreen.svg)]()
+[![Tests](https://img.shields.io/badge/Tests-21%20Passed%20(100%25)-brightgreen.svg)]()
 [![FlytBase Assignment](https://img.shields.io/badge/FlytBase-AI%20Engineer%20Assignment-orange.svg)]()
 
 A production-grade, multimodal AI surveillance platform designed for docked drones patrolling industrial properties. The system ingests synchronized video frames and telemetry, performs dense structured Vision-Language Model (VLM) extraction, persists indexed frames in SQLite FTS5 for sub-millisecond lexical search, tracks temporal entity states across frames, calculates multi-factor threat severity scores, and exposes an intelligent tool-using Conversational Security Analyst Agent.
@@ -92,7 +92,7 @@ A production-grade, multimodal AI surveillance platform designed for docked dron
 5. **Decoupled Risk vs Confidence Engine**: Differentiates model detection confidence (0.95) from threat severity (`CRITICAL`, `HIGH`, `MEDIUM`, `LOW`) using multi-factor weighted scoring.
 6. **Tool-Using Conversational Analyst Agent (`/chat`)**: Dynamically executes forensic tools (`search_frames`, `get_events`, `get_alerts`) to synthesize context-aware security answers with referenced frame IDs.
 7. **Automated Mission Summarization (`/summary`)**: Bonus feature generating high-level operational shift briefings.
-8. **100% Verified QA Test Suite**: 19 automated unit, integration, API, and failure-handling tests (clock drift, duplicate frame rejection, boundary validation).
+8. **100% Verified QA Test Suite**: 21 automated unit, integration, API, and failure-handling tests (clock drift, duplicate frame rejection, boundary validation).
 
 ---
 
@@ -166,10 +166,9 @@ drone_security_agent/
 │
 ├── docs/                           # Architectural Artifacts
 │   ├── architecture.md             # System architecture & component deep-dive
-│   ├── demo_script.md              # 3-5 min voiceover video recording playbook
 │   └── ai_tool_log.md              # AI-Assisted co-working report
 │
-├── tests/                          # Production QA Test Suite (19 tests)
+├── tests/                          # Production QA Test Suite (21 tests)
 │   ├── conftest.py                 # Test fixtures & temporary in-memory DB
 │   ├── test_simulator.py           # Telemetry & frame simulation tests
 │   ├── test_synchronizer.py        # Timestamp sync & idempotency tests
@@ -228,7 +227,7 @@ Once started:
 
 ## 🧪 Running Automated QA Tests
 
-Execute the full suite of 19 automated tests:
+Execute the full suite of 21 automated tests:
 ```bash
 python -m pytest
 ```
@@ -236,19 +235,20 @@ python -m pytest
 Output:
 ```text
 ============================= test session starts =============================
-collected 19 items
+collected 21 items
 
-tests/test_agent.py ..                                                   [ 10%]
-tests/test_api.py ......                                                 [ 42%]
-tests/test_event_tracker.py .                                            [ 47%]
-tests/test_failure_handling.py ..                                        [ 57%]
-tests/test_rules.py ..                                                   [ 68%]
-tests/test_simulator.py .                                                [ 73%]
-tests/test_storage.py .                                                  [ 78%]
-tests/test_synchronizer.py ..                                            [ 89%]
+tests/test_agent.py ..                                                   [  9%]
+tests/test_api.py ......                                                 [ 38%]
+tests/test_event_tracker.py .                                            [ 42%]
+tests/test_failure_handling.py ..                                        [ 52%]
+tests/test_langchain_opencv.py ..                                        [ 61%]
+tests/test_rules.py ..                                                   [ 71%]
+tests/test_simulator.py .                                                [ 76%]
+tests/test_storage.py .                                                  [ 80%]
+tests/test_synchronizer.py ..                                            [ 90%]
 tests/test_vlm.py ..                                                     [100%]
 
-============================= 19 passed in 2.89s ==============================
+============================= 21 passed in 2.58s ==============================
 ```
 
 ---
